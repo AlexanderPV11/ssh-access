@@ -8,6 +8,26 @@ Celular (app Herdr) ──Tailscale──► PC con Windows (servidor SSH) ─�
 
 > Proyecto de la comunidad, no oficial. Probado en Windows 11 con un celular Android.
 
+## Qué es Tailscale y por qué se usa
+
+[Tailscale](https://tailscale.com) es una red privada entre tus propios dispositivos. Instalas la app en la PC y en el celular, entras con la misma cuenta, y cada uno recibe una dirección fija que empieza con `100.`. Con ella se ven **estén donde estén**, como si compartieran la Wi-Fi.
+
+Hace falta porque desde fuera de casa el celular no puede llegar a tu PC: el router bloquea las conexiones que vienen de internet.
+
+| Opción | Problema |
+|---|---|
+| IP local (`192.168.x.x`) | Solo funciona dentro de tu Wi-Fi, y el router puede cambiarla |
+| Abrir el puerto 22 en el router | Expone tu PC a todo internet. Además, tu IP pública puede cambiar y con algunos proveedores no es posible |
+| **Tailscale** | Funciona desde cualquier red, sin tocar el router, cifrado y con dirección fija |
+
+Cada pieza tiene su trabajo:
+
+- **Tailscale** es el camino: lleva el celular hasta la PC.
+- **SSH** es la puerta: comprueba la clave del celular y deja entrar.
+- **El interruptor** abre o cierra esa puerta. Tailscale puede quedarse encendido.
+
+¿Es obligatorio? No, si solo lo usas en casa: basta la IP local. Para entrar desde la calle o con datos móviles necesitas Tailscale u otra VPN. Es gratis para uso personal.
+
 ## Qué incluye
 
 | Archivo | Para qué |
